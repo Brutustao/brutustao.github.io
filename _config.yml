@@ -121,3 +121,4 @@ theme_config:
   darkmode: false
   custom_file_path:
     bodyEnd: source/_data/body-end.njk
+    postBodyEnd: source/_data/post-body-end.njk
