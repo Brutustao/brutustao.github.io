@@ -9,7 +9,7 @@
     "server": "hexo server",
     "draft": "hexo new draft",
     "preview": "hexo server --draft",
-    "publish": "bash scripts/publish.sh"
+    "publish": "bash bin/publish.sh"
   },
   "hexo": {
     "version": "7.3.0"
