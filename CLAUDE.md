@@ -9,12 +9,13 @@ A Hexo-based static blog (Chinese-language) with the NexT theme (Pisces scheme),
 ## Commands
 
 ```sh
-npm run build     # hexo generate — builds static site to public/
-npm run clean     # hexo clean — removes generated files
-npm run server    # hexo server — local dev server at localhost:4000
-npm run deploy    # hexo deploy
-npx hexo new post "Post Title"         # new post from scaffold
-npx hexo new draft "Draft Title"       # new draft
+npm run build               # hexo generate — builds static site to public/
+npm run clean               # hexo clean — removes generated files
+npm run server              # hexo server — local dev server at localhost:4000
+npm run deploy              # hexo deploy
+npm run draft "Title"       # create a new draft in source/_drafts/
+npm run preview             # hexo server — shows drafts too
+npm run publish "Title"     # publish draft → build → commit → push
 ```
 
 The NexT theme lives in `node_modules/hexo-theme-next` and is gitignored at `themes/next/`. To preview locally, copy it first:
@@ -22,6 +23,30 @@ The NexT theme lives in `node_modules/hexo-theme-next` and is gitignored at `the
 ```sh
 cp -r node_modules/hexo-theme-next themes/next
 ```
+
+## Draft → Publish Workflow
+
+Use Hexo's built-in draft system (no plugins):
+
+```sh
+# 1. 创建草稿
+npm run draft "我的新文章"
+
+# 2. 编辑 source/_drafts/我的新文章.md
+
+# 3. 本地预览（含草稿）
+npm run preview
+
+# 4. 发布到正式文章并推送
+npm run publish "我的新文章"
+```
+
+`npm run publish` runs [scripts/publish.sh](scripts/publish.sh) which automates:
+- `hexo publish` → moves draft to `source/_posts/` with current date
+- `hexo generate` → rebuilds site
+- `git add/commit/push` → deploys to GitHub
+
+To publish manually step-by-step: `npx hexo publish "Title" && npm run build && git add -A && git commit -m "post: Title" && git push`
 
 ## Architecture
 

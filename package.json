@@ -6,7 +6,10 @@
     "build": "hexo generate",
     "clean": "hexo clean",
     "deploy": "hexo deploy",
-    "server": "hexo server"
+    "server": "hexo server",
+    "draft": "hexo new draft",
+    "preview": "hexo server --draft",
+    "publish": "bash scripts/publish.sh"
   },
   "hexo": {
     "version": "7.3.0"
